@@ -1,0 +1,30 @@
+<idea-plugin>
+  <id>com.ma.arkcommit</id>
+  <name>Commit Spark</name>
+  <version>1.0.0</version>
+  <vendor>ma</vendor>
+  <idea-version since-build="243"/>
+  <description><![CDATA[
+    用火山方舟（或任意 OpenAI 兼容接口）根据所选变更生成 Git 提交信息。<br/>
+    支持多仓库工作区：按文件所属仓库分别取 diff；支持自定义模型与提示词模板。
+  ]]></description>
+
+  <depends>com.intellij.modules.platform</depends>
+  <depends>Git4Idea</depends>
+
+  <extensions defaultExtensionNs="com.intellij">
+    <notificationGroup id="Commit Spark" displayType="BALLOON"/>
+    <applicationService serviceImplementation="com.ma.arkcommit.ArkSettings"/>
+    <applicationConfigurable instance="com.ma.arkcommit.ArkSettingsConfigurable"
+                             displayName="Commit Spark" parentId="tools"/>
+  </extensions>
+
+  <actions>
+    <action id="ArkCommit.Generate"
+            class="com.ma.arkcommit.GenerateAction"
+            text="生成提交信息"
+            description="使用方舟模型根据所选变更生成提交信息">
+      <add-to-group group-id="ChangesView.CommitToolbar" anchor="first"/>
+    </action>
+  </actions>
+</idea-plugin>
